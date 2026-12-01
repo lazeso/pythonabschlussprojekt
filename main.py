@@ -132,6 +132,7 @@ def bestehende_tickets_anzeigen():
                 print("Priorität:", ticket["prioritaet"])
                 # ticket["status"] sucht den Wert mit dem Schlüssel status.
                 print("Status:", ticket["status"])
+                print("Abteilung:", ticket["abteilung"])
                 # print() gibt eine Trennlinie aus Textzeichen aus.
                 print("-" * 40)
     # except FileNotFoundError behandelt den Fehler einer fehlenden Datei.
@@ -143,6 +144,67 @@ def bestehende_tickets_anzeigen():
     except OSError as fehler:
         # print() zeigt eine verständliche Meldung und den Fehlertext.
         print("Fehler beim Lesen der Ticketdatei:", fehler)
+
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name benutzerliste_anzeigen wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Alle eingerückten Zeilen darunter gehören zur Funktion.
+def benutzerliste_anzeigen():
+    # print() gibt eine Überschrift als Text aus.
+    print("Benutzerliste")
+    # try beginnt einen geschützten Bereich für mögliche Dateifehler.
+    # Die folgenden eingerückten Zeilen werden normal ausgeführt.
+    try:
+        # open() ist eine eingebaute Python-Funktion zum Öffnen einer Datei.
+        # "data/benutzer.csv" ist der relative Pfad ab dem Projektordner.
+        # Das Zeichen "r" bedeutet read, also Lesen.
+        # encoding="utf-8" erlaubt deutsche Umlaute.
+        # Das Wort with schließt die Datei nach dem Block automatisch.
+        # Das Wort as speichert die geöffnete Datei in der Variable datei.
+        with open("data/benutzer.csv", "r", encoding="utf-8") as datei:
+            # csv.DictReader() erstellt einen Leser aus dem Modul csv.
+            # Der Punkt . verbindet das Modul csv mit der Funktion DictReader().
+            # Die erste CSV-Zeile enthält die Spaltennamen.
+            # Das Zeichen "=" speichert den Leser in der Variable leser.
+            leser = csv.DictReader(datei)
+            # for startet eine Schleife über alle gelesenen CSV-Zeilen.
+            # benutzer enthält bei jedem Durchlauf ein Dictionary.
+            # Der Doppelpunkt ":" beendet die Schleifenüberschrift.
+            # Die eingerückten Zeilen werden für jeden Benutzer ausgeführt.
+            for benutzer in leser:
+                # print() gibt den Benutzernamen mit dem Schlüssel username aus.
+                # Die eckigen Klammern [] greifen auf einen Dictionary-Wert zu.
+                print("Username:", benutzer["username"])
+                # print() gibt den vollständigen Namen aus.
+                print("Name:", benutzer["name"])
+                # print() gibt die Abteilung aus.
+                print("Abteilung:", benutzer["abteilung"])
+                # print() gibt die Rolle aus.
+                print("Rolle:", benutzer["rolle"])
+                # print() gibt den Status aus.
+                print("Status:", benutzer["status"])
+
+                # if startet eine Bedingung für den Benutzerstatus.
+                # Das Zeichen != bedeutet "ist ungleich".
+                # Die Zeichen == würden dagegen "ist gleich" bedeuten.
+                # Der Vergleich prüft, ob der Status nicht "aktiv" ist.
+                if benutzer["status"] != "aktiv":
+                    # Diese eingerückte Zeile gehört zum if-Block.
+                    # print() gibt eine Warnmeldung mit dem Benutzernamen aus.
+                    print("Achtung: Dieser Benutzer ist nicht aktiv.")
+
+                # print() gibt eine Trennlinie aus.
+                print("-" * 40)
+    # except FileNotFoundError startet den Fehlerblock für eine fehlende Datei.
+    # Das Wort as speichert das Fehlerobjekt in der Variable fehler.
+    except FileNotFoundError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler: data/benutzer.csv wurde nicht gefunden.", fehler)
+    # except OSError behandelt andere mögliche Fehler beim Dateizugriff.
+    except OSError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler beim Lesen der Benutzerdatei:", fehler)
 
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
@@ -196,7 +258,9 @@ while True:
         bestehende_tickets_anzeigen()
     # Bei der Auswahl "3" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "3":
-        print("Die Benutzerliste wird noch eingebaut.")
+        # benutzerliste_anzeigen() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        benutzerliste_anzeigen()
     # Bei der Auswahl "4" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "4":
         print("Die Inventarliste wird noch eingebaut.")
