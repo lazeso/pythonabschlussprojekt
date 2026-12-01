@@ -1,0 +1,12 @@
+Name: Anna Müller
+Abteilung: Buchhaltung
+Problem: Drucker druckt nicht
+Priorität: hoch
+Status: offen
+
+Name: Anna Müller
+Abteilung: Buchhaltung
+Problem: Drucker druckt nicht
+Priorität: hoch
+Status: offen
+
