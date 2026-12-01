@@ -1,3 +1,9 @@
+# import ist das feste Python-Wort für das Laden eines vorhandenen Moduls.
+# Das Modul csv gehört zur Standardbibliothek von Python.
+# Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
+# Der Import macht den Namen csv und seine Funktionen in diesem Skript verfügbar.
+import csv
+
 # Das Wort "print" ist ein fest eingebauter Python-Name.
 # Die Funktion print() gibt Text auf dem Bildschirm aus.
 print("Mein IT-Support Diagnose-Tool")
@@ -11,7 +17,7 @@ print("Mein IT-Support Diagnose-Tool")
 def neues_ticket_erstellen():
     # print() gibt eine Überschrift aus.
     # Der Text zwischen den Anführungszeichen ist vom Typ Text.
-    print("Neues Ticket erstellen")
+    print("Neues Ticket erstellen:")
 
     # input() wartet auf Tastatureingabe.
     # Das Zeichen "=" speichert den eingegebenen Text in der Variable name.
@@ -85,6 +91,59 @@ def neues_ticket_erstellen():
         # print() bestätigt die erfolgreiche Speicherung.
         print("Das Ticket wurde in tickets/neue_tickets.txt gespeichert.")
 
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name bestehende_tickets_anzeigen wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Jede folgende eingerückte Zeile gehört zur Funktion.
+def bestehende_tickets_anzeigen():
+    # print() zeigt eine Überschrift als Text auf dem Bildschirm.
+    print("Bestehende Tickets")
+    # try beginnt einen geschützten Bereich für mögliche Dateifehler.
+    # Die folgende eingerückte Dateioperation wird normal ausgeführt.
+    try:
+        # open() ist eine eingebaute Python-Funktion zum Öffnen einer Datei.
+        # Der Text "data/tickets.csv" ist der relative Pfad ab dem Projektordner.
+        # Das Zeichen "r" bedeutet read, also Lesen.
+        # encoding="utf-8" legt die Zeichencodierung für deutsche Umlaute fest.
+        # Das Wort with sorgt dafür, dass die Datei danach automatisch geschlossen wird.
+        # Das Wort as speichert die geöffnete Datei unter dem Namen datei.
+        with open("data/tickets.csv", "r", encoding="utf-8") as datei:
+            # csv.DictReader() erstellt einen CSV-Leser aus dem Modul csv.
+            # Der Punkt . trennt das Modul csv von seiner Funktion DictReader().
+            # Das Modul liest die erste Zeile als Spaltennamen.
+            # Jede weitere Zeile wird später als Dictionary mit Schlüssel und Wert verwendet.
+            # Das Zeichen "=" speichert den Leser in der Variable leser.
+            leser = csv.DictReader(datei)
+            # for ist das feste Python-Wort für eine Schleife.
+            # ticket wird bei jedem Durchlauf zum Dictionary einer einzelnen CSV-Zeile.
+            # Das Schlüsselwort in trennt die Variable ticket vom Datenbestand leser.
+            # Der Doppelpunkt ":" beendet die Schleifenüberschrift.
+            # Die eingerückten Zeilen laufen einmal für jede Ticket-Zeile.
+            for ticket in leser:
+                # print() gibt die feste Überschrift "Ticket" aus.
+                # Das Komma "," trennt mehrere print()-Angaben.
+                # ticket["ticket_id"] sucht den Wert mit dem Schlüssel ticket_id.
+                # Die eckigen Klammern [] greifen auf diesen Wert im Dictionary zu.
+                print("Ticket:", ticket["ticket_id"])
+                # ticket["problem"] sucht den Wert mit dem Schlüssel problem.
+                print("Problem:", ticket["problem"])
+                # ticket["prioritaet"] sucht den Wert mit dem Schlüssel prioritaet.
+                print("Priorität:", ticket["prioritaet"])
+                # ticket["status"] sucht den Wert mit dem Schlüssel status.
+                print("Status:", ticket["status"])
+                # print() gibt eine Trennlinie aus Textzeichen aus.
+                print("-" * 40)
+    # except FileNotFoundError behandelt den Fehler einer fehlenden Datei.
+    # Das Wort as speichert den Fehlerdetails unter dem Namen fehler.
+    except FileNotFoundError as fehler:
+        # print() zeigt eine verständliche Meldung und den Fehlertext.
+        print("Fehler: data/tickets.csv wurde nicht gefunden.", fehler)
+    # except OSError behandelt andere mögliche Betriebsystemfehler beim Lesen.
+    except OSError as fehler:
+        # print() zeigt eine verständliche Meldung und den Fehlertext.
+        print("Fehler beim Lesen der Ticketdatei:", fehler)
+
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
 # Diese Schleife soll so lange laufen, bis das Programm mit "8" beendet wird.
@@ -132,7 +191,9 @@ while True:
     # elif bedeutet "sonst prüfe, ob ...".
     # Bei der Auswahl "2" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "2":
-        print("Die Anzeige bestehender Tickets wird noch eingebaut.")
+        # bestehende_tickets_anzeigen() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        bestehende_tickets_anzeigen()
     # Bei der Auswahl "3" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "3":
         print("Die Benutzerliste wird noch eingebaut.")
