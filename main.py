@@ -258,7 +258,7 @@ def inventarliste_anzeigen():
                 if status == "defekt" or status == "wartung" or status == "verloren":
                     # Diese eingerückte Zeile gehört zum if-Block.
                     # print() gibt eine Warnmeldung und die Geräte-ID aus.
-                    print("Achtung: Gerät benötigt eine Prüfung.")
+                    print("Warnung: Gerät ist defekt, in Wartung oder verloren.")
 
                 # print() gibt eine Trennlinie aus.
                 print("-" * 40)
@@ -271,6 +271,82 @@ def inventarliste_anzeigen():
     except OSError as fehler:
         # print() gibt eine verständliche Fehlermeldung aus.
         print("Fehler beim Lesen der Inventardatei:", fehler)
+
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name logdatei_durchsuchen wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Alle eingerückten Zeilen darunter gehören zur Funktion.
+def logdatei_durchsuchen():
+    # print() gibt eine Überschrift als Text aus.
+    print("Logdatei durchsuchen")
+    # input() wartet auf eine Eingabe des Benutzers.
+    # Das Zeichen "=" speichert den eingegebenen Text in der Variable suchwort.
+    # strip() entfernt Leerzeichen am Anfang und am Ende.
+    suchwort = input("Suchwort eingeben: ").strip()
+
+    # if prüft mit ==, ob das Suchwort eine leere Zeichenkette ist.
+    # Das Zeichen "" stellt eine leere Zeichenkette dar.
+    if suchwort == "":
+        # Diese eingerückte Zeile gehört zum if-Block.
+        # print() zeigt eine verständliche Fehlermeldung.
+        print("Fehler: Bitte ein Suchwort eingeben.")
+        # return beendet die Funktion vor dem Dateizugriff.
+        return
+
+    # Eine Variable vom Typ ganze Zahl speichert die Anzahl gefundener Treffer.
+    # Das Gleichheitszeichen = setzt den Anfangswert 0.
+    trefferanzahl = 0
+    # lower() wandelt den Suchtext in Kleinbuchstaben um.
+    # Der Punkt . verbindet die Variable suchwort mit ihrer Methode lower().
+    # Das Ergebnis wird wieder in suchwort gespeichert.
+    suchwort = suchwort.lower()
+
+    # try beginnt einen geschützten Bereich für mögliche Dateifehler.
+    # Die folgenden eingerückten Zeilen werden normal ausgeführt.
+    try:
+        # open() ist eine eingebaute Python-Funktion zum Öffnen einer Datei.
+        # "logs/server.log" ist der relative Pfad ab dem Projektordner.
+        # Das Zeichen "r" bedeutet read, also Lesen.
+        # encoding="utf-8" legt die Textcodierung fest.
+        # Das Wort with schließt die Datei nach dem Block automatisch.
+        # Das Wort as speichert die geöffnete Datei in der Variable datei.
+        with open("logs/server.log", "r", encoding="utf-8") as datei:
+            # for startet eine Schleife über jede einzelne Zeile der Datei.
+            # zeile speichert bei jedem Durchlauf den Text einer Zeile.
+            # Der Doppelpunkt ":" beendet die Schleifenüberschrift.
+            # Die eingerückten Zeilen laufen für jede vorhandene Logzeile.
+            for zeile in datei:
+                # lower() wandelt die aktuelle Logzeile in Kleinbuchstaben um.
+                # Das Ergebnis wird direkt mit dem in Kleinbuchstaben gespeicherten Suchwort verglichen.
+                # Das Wort in prüft, ob suchwort innerhalb der umgewandelten Zeile vorkommt.
+                if suchwort in zeile.lower():
+                    # strip() entfernt Leerzeichen und Zeilenumbrüche am Zeilenrand.
+                    # print() gibt nur die bereinigte passende Logzeile aus.
+                    print(zeile.strip())
+                    # Das Zeichen += bedeutet eine Addition und direkte Speicherung.
+                    # Hier wird der Wert der Variable trefferanzahl um 1 erhöht.
+                    trefferanzahl += 1
+
+            # if prüft, ob beim Durchlaufen keine Treffer gefunden wurden.
+            # Das Zeichen == vergleicht den Wert mit der ganzen Zahl 0.
+            if trefferanzahl == 0:
+                # Diese eingerückte Zeile gehört zum if-Block.
+                # print() zeigt eine Meldung, wenn kein Treffer gefunden wurde.
+                print("Keine passende Zeile gefunden.")
+            # else gehört zu demselben if-Block.
+            else:
+                # print() gibt die Anzahl gefundener Textzeilen aus.
+                print("Gefundene Treffer:", trefferanzahl)
+    # except FileNotFoundError startet den Fehlerblock für eine fehlende Datei.
+    # Das Wort as speichert das Fehlerobjekt in der Variable fehler.
+    except FileNotFoundError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler: logs/server.log wurde nicht gefunden.", fehler)
+    # except OSError behandelt andere mögliche Fehler beim Dateizugriff.
+    except OSError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler beim Lesen der Logdatei:", fehler)
 
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
@@ -334,7 +410,9 @@ while True:
         inventarliste_anzeigen()
     # Bei der Auswahl "5" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "5":
-        print("Die Logsuche wird noch eingebaut.")
+        # logdatei_durchsuchen() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        logdatei_durchsuchen()
     # Bei der Auswahl "6" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "6":
         print("Die Ordneranalyse wird noch eingebaut.")
