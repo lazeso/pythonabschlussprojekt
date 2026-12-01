@@ -551,6 +551,7 @@ def systemreport_erstellen():
             datei.write(f"Warnungen in der Logdatei: {warnungen}\n")
             # write() schreibt die zusammengezählten Fehlerzeilen.
             datei.write(f"Fehler in der Logdatei: {fehlerliste}\n")
+            datei.write("Bericht erstellt mit IT-Support Diagnose-Tool\n")
 
         # print() gibt eine Erfolgsmeldung aus.
         print("Der Report wurde in reports/system_report.txt gespeichert.")
