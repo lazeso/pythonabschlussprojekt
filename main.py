@@ -3,6 +3,11 @@
 # Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
 # Der Import macht den Namen csv und seine Funktionen in diesem Skript verfügbar.
 import csv
+# import ist das feste Python-Wort für das Laden eines vorhandenen Moduls.
+# Das Modul pathlib gehört zur Standardbibliothek von Python.
+# Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
+# Der Import macht den Namen Path und seine Funktionen in diesem Skript verfügbar.
+from pathlib import Path
 
 # Das Wort "print" ist ein fest eingebauter Python-Name.
 # Die Funktion print() gibt Text auf dem Bildschirm aus.
@@ -301,6 +306,7 @@ def logdatei_durchsuchen():
     # Der Punkt . verbindet die Variable suchwort mit ihrer Methode lower().
     # Das Ergebnis wird wieder in suchwort gespeichert.
     suchwort = suchwort.lower()
+    print("Suche nach:", suchwort)
 
     # try beginnt einen geschützten Bereich für mögliche Dateifehler.
     # Die folgenden eingerückten Zeilen werden normal ausgeführt.
@@ -347,6 +353,83 @@ def logdatei_durchsuchen():
     except OSError as fehler:
         # print() gibt eine verständliche Fehlermeldung aus.
         print("Fehler beim Lesen der Logdatei:", fehler)
+
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name ordner_analysieren wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Alle eingerückten Zeilen darunter gehören zur Funktion.
+def ordner_analysieren():
+    # print() gibt eine Überschrift als Text aus.
+    print("Ordner analysieren")
+    # input() wartet auf die Eingabe eines Ordnerpfads.
+    # strip() entfernt Leerzeichen am Anfang und am Ende.
+    # Das Zeichen "=" speichert den bereinigten Text in der Variable eingabe.
+    eingabe = input("Ordnerpfad eingeben: ").strip()
+
+    # if prüft mit ==, ob eingabe eine leere Zeichenkette ist.
+    # Die Zeichen "" stellen einen Text ohne Inhalt dar.
+    if eingabe == "":
+        # Diese eingerückte Zeile gehört zum if-Block.
+        # print() zeigt eine verständliche Fehlermeldung.
+        print("Fehler: Bitte einen Ordnerpfad eingeben.")
+        # return beendet die Funktion vor dem Zugriff auf das Dateisystem.
+        return
+
+    # Path() erstellt aus dem eingegebenen Text ein Path-Objekt.
+    # Der Punkt . verbindet den Namen Path mit der Klasse aus dem Modul pathlib.
+    # Das Gleichheitszeichen = speichert das Objekt in der Variable pfad.
+    pfad = Path(eingabe)
+
+    # try beginnt einen geschützten Bereich für mögliche Dateisystemfehler.
+    # Die folgenden eingerückten Zeilen werden normal ausgeführt.
+    try:
+        # exists() prüft, ob der angegebene Pfad überhaupt existiert.
+        # Der Punkt . verbindet das Path-Objekt pfad mit seiner Methode exists().
+        # is_dir() prüft, ob dieser Pfad ein vorhandener Ordner ist.
+        # Das Wort and verbindet beide Wahrheitswerte.
+        if pfad.exists() and pfad.is_dir():
+            # Ein Wert vom Typ ganze Zahl speichert die Anzahl gefundener Dateien.
+            # Das Zeichen = setzt den Anfangswert auf 0.
+            dateien = 0
+            # Ein Wert vom Typ ganze Zahl speichert die Anzahl gefundener Unterordner.
+            ordner = 0
+            # for startet eine Schleife über alle direkten Einträge des Ordners.
+            # eintrag enthält bei jedem Durchlauf ein neues Path-Objekt.
+            # iterdir() liefert alle direkten Einträge des Pfads.
+            # Der Doppelpunkt ":" beendet die Schleifenüberschrift.
+            # Die eingerückten Zeilen laufen für jeden Eintrag.
+            for eintrag in pfad.iterdir():
+                # is_file() prüft, ob eintrag eine Datei ist.
+                # Der Punkt . verbindet eintrag mit seiner Methode is_file().
+                if eintrag.is_file():
+                    # += erhöht den Wert dateien um eine ganze Zahl.
+                    # Die Bedeutung entspricht dateien = dateien + 1.
+                    dateien += 1
+                # elif prüft die nächste Bedingung nur, wenn is_file() falsch war.
+                # is_dir() prüft, ob eintrag ein Unterordner ist.
+                elif eintrag.is_dir():
+                    # += erhöht den Wert ordner um eine ganze Zahl.
+                    ordner += 1
+
+            # print() gibt die feste Beschriftung und den gezählten Wert aus.
+            # Das Komma "," trennt beide Werte für die Ausgabe.
+            print("Dateien:", dateien)
+            # print() gibt die Anzahl der direkten Unterordner aus.
+            print("Unterordner:", ordner)
+        # else gehört zum if-Block und läuft, wenn der Pfad fehlt oder kein Ordner ist.
+        else:
+            # print() gibt eine verständliche Meldung aus.
+            print("Der Ordner wurde nicht gefunden.")
+    # except PermissionError behandelt den besonderen Fehler fehlender Leseberechtigung.
+    # Das Wort as speichert das Fehlerobjekt in der Variable fehler.
+    except PermissionError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler: Der Ordner darf nicht gelesen werden.", fehler)
+    # except OSError behandelt andere mögliche Betriebsystemfehler.
+    except OSError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler beim Analysieren des Ordners:", fehler)
 
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
@@ -415,7 +498,9 @@ while True:
         logdatei_durchsuchen()
     # Bei der Auswahl "6" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "6":
-        print("Die Ordneranalyse wird noch eingebaut.")
+        # ordner_analysieren() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        ordner_analysieren()
     # Bei der Auswahl "7" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "7":
         print("Der Systemreport wird noch eingebaut.")
