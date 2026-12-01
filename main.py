@@ -8,6 +8,21 @@ import csv
 # Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
 # Der Import macht den Namen Path und seine Funktionen in diesem Skript verfügbar.
 from pathlib import Path
+# import ist das feste Python-Wort für das Laden eines vorhandenen Moduls.
+# Das Modul datetime gehört zur Standardbibliothek von Python.
+# Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
+# Der Import macht den Namen datetime und seine Klasse datetime in diesem Skript verfügbar.
+from datetime import datetime
+# import ist das feste Python-Wort für das Laden eines vorhandenen Moduls.
+# Das Modul subprocess gehört zur Standardbibliothek von Python.
+# Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
+# Der Import macht Funktionen zum Starten eines einfachen Systembefehls verfügbar.
+import subprocess
+# import ist das feste Python-Wort für das Laden eines vorhandenen Moduls.
+# Das Modul os gehört zur Standardbibliothek von Python.
+# Python bringt dieses Modul schon mit, deshalb wird kein Zusatzpaket installiert.
+# Der Import macht unter anderem die Prüfung os.name für das Betriebssystem verfügbar.
+import os
 
 # Das Wort "print" ist ein fest eingebauter Python-Name.
 # Die Funktion print() gibt Text auf dem Bildschirm aus.
@@ -414,6 +429,7 @@ def ordner_analysieren():
 
             # print() gibt die feste Beschriftung und den gezählten Wert aus.
             # Das Komma "," trennt beide Werte für die Ausgabe.
+            print("Analyse des Ordners:", pfad)
             print("Dateien:", dateien)
             # print() gibt die Anzahl der direkten Unterordner aus.
             print("Unterordner:", ordner)
@@ -430,6 +446,123 @@ def ordner_analysieren():
     except OSError as fehler:
         # print() gibt eine verständliche Fehlermeldung aus.
         print("Fehler beim Analysieren des Ordners:", fehler)
+
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name systemreport_erstellen wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Alle eingerückten Zeilen darunter gehören zur Funktion.
+def systemreport_erstellen():
+    # print() gibt eine Überschrift als Text aus.
+    print("Systemreport erstellen")
+
+    # try beginnt einen geschützten Bereich für mögliche Fehler.
+    # Die folgenden eingerückten Zeilen werden normal ausgeführt.
+    try:
+        # datetime.now() liest Datum und Uhrzeit des aktuellen Systems.
+        # Der Punkt . verbindet die Klasse datetime mit ihrer Methode now().
+        # Das Zeichen "=" speichert den Zeitpunkt in der Variable zeitpunkt.
+        zeitpunkt = datetime.now()
+        # strftime() wandelt den Zeitpunkt in einen formatierten Text um.
+        # Der Doppelpunkt steht nicht hier, sondern in der Aufrufzeichenkette.
+        # Das Zeichen % beginnt eine Datums- oder Uhrzeitangabe im Muster.
+        datum_uhrzeit = zeitpunkt.strftime("%d.%m.%Y %H:%M:%S")
+
+        # Path.cwd() liefert den aktuellen Arbeitsordner als Path-Objekt.
+        # Der Punkt . verbindet die Klasse Path mit ihrer Methode cwd().
+        # Das Zeichen "=" speichert den Ordner in der Variable projektordner.
+        projektordner = Path.cwd()
+        # rglob("*") sucht alle Dateien und Unterordner rekursiv.
+        # Der Stern * bedeutet in diesem Aufruf alle Namen.
+        # Die Schleife is_file() prüft jeden gefundenen Eintrag auf eine Datei.
+        # sum() addiert die Wahrheitswerte True als 1 und False als 0.
+        # Ein Eintrag aus ".git" wird durch die Bedingung nicht mitgezählt.
+        dateianzahl = sum(
+            1 for eintrag in projektordner.rglob("*")
+            if eintrag.is_file() and ".git" not in eintrag.parts
+        )
+
+        # os.name enthält den Namen der Betriebssystemfamilie als Text.
+        # Das Zeichen == prüft, ob Python unter Windows läuft.
+        if os.name == "nt":
+            # Eine Liste enthält mehrere Textwerte für den Windows-Systembefehl.
+            # cmd ist das Windows-Befehlsprogramm.
+            # /c bedeutet, dass der folgende Befehl ausgeführt und cmd danach beendet wird.
+            befehl = ["cmd", "/c", "ver"]
+        # else läuft, wenn os.name nicht "nt", also zum Beispiel Linux ist.
+        else:
+            # Eine Liste enthält den Linux- oder WSL-Befehl uname.
+            # -r fordert die Kernel-Versionsnummer an.
+            befehl = ["uname", "-r"]
+
+        # subprocess.run() startet den in befehl gespeicherten Systembefehl.
+        # capture_output=True speichert Ausgabe und Fehler getrennt statt direkt anzuzeigen.
+        # text=True wandelt die Ausgabe in einen Python-Text um.
+        # Das Zeichen "=" speichert das Ergebnis in der Variable ergebnis.
+        ergebnis = subprocess.run(
+            befehl,
+            capture_output=True,
+            text=True
+        )
+        # stdout enthält die normale Ausgabe des Befehls als Text.
+        # strip() entfernt Leerzeichen und Zeilenumbrüche am Rand.
+        systemausgabe = ergebnis.stdout.strip()
+
+        # warnungen speichert die Anzahl gefundener Warnzeilen als ganze Zahl.
+        warnungen = 0
+        # fehlerliste speichert die Anzahl gefundener Fehlerzeilen als ganze Zahl.
+        fehlerliste = 0
+        # open() öffnet die Logdatei zum Lesen.
+        # Das Zeichen "r" bedeutet read.
+        # encoding="utf-8" legt die deutsche Zeichencodierung fest.
+        # Das Wort as speichert die geöffnete Datei in der Variable datei.
+        with open("logs/server.log", "r", encoding="utf-8") as datei:
+            # for startet eine Schleife über jede Logzeile.
+            # zeile enthält bei jedem Durchlauf eine einzelne Textzeile.
+            for zeile in datei:
+                # upper() wandelt die Zeile in Großbuchstaben um.
+                # Der Punkt . verbindet zeile mit ihrer Methode upper().
+                großgeschrieben = zeile.upper()
+                # Das Wort in prüft, ob WARN in der Großbuchstabenzeile vorkommt.
+                if "WARN" in großgeschrieben:
+                    # += erhöht warnungen um eine ganze Zahl.
+                    warnungen += 1
+                # Das Wort in prüft, ob ERROR oder FAILED vorkommt.
+                # Das Wort or verbindet beide Bedingungen.
+                if "ERROR" in großgeschrieben or "FAILED" in großgeschrieben:
+                    # += erhöht fehlerliste um eine ganze Zahl.
+                    fehlerliste += 1
+
+        # open() öffnet die Reportdatei zum Schreiben.
+        # Das Zeichen "w" bedeutet write und überschreibt eine vorhandene Datei.
+        # encoding="utf-8" erlaubt deutsche Sonderzeichen.
+        # Das Wort with schließt die Datei automatisch.
+        with open("reports/system_report.txt", "w", encoding="utf-8") as datei:
+            # write() schreibt Datum und Uhrzeit in die Datei.
+            # Das Zeichen \n erzeugt einen Zeilenumbruch.
+            datei.write(f"Datum und Uhrzeit: {datum_uhrzeit}\n")
+            # write() schreibt den absoluten aktuellen Arbeitsordner.
+            datei.write(f"Aktuelles Arbeitsverzeichnis: {projektordner}\n")
+            # write() schreibt die gezählte Projektdateianzahl.
+            datei.write(f"Anzahl Dateien im Projektordner: {dateianzahl}\n")
+            # write() schreibt die Ausgabe des einfachen Systembefehls.
+            datei.write(f"Ergebnis Systembefehl: {systemausgabe}\n")
+            # write() schreibt die zusammengezählten Warnungszeilen.
+            datei.write(f"Warnungen in der Logdatei: {warnungen}\n")
+            # write() schreibt die zusammengezählten Fehlerzeilen.
+            datei.write(f"Fehler in der Logdatei: {fehlerliste}\n")
+
+        # print() gibt eine Erfolgsmeldung aus.
+        print("Der Report wurde in reports/system_report.txt gespeichert.")
+    # except FileNotFoundError behandelt eine fehlende Log- oder Reportdatei.
+    # Das Wort as speichert das Fehlerobjekt in der Variable fehler.
+    except FileNotFoundError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler: Eine benötigte Datei wurde nicht gefunden.", fehler)
+    # except OSError behandelt andere mögliche Dateifehler.
+    except OSError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler beim Erstellen des Systemreports:", fehler)
 
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
@@ -503,7 +636,9 @@ while True:
         ordner_analysieren()
     # Bei der Auswahl "7" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "7":
-        print("Der Systemreport wird noch eingebaut.")
+        # systemreport_erstellen() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        systemreport_erstellen()
     # Bei der Auswahl "8" wird die Schleife mit break verlassen.
     elif auswahl == "8":
         print("Das Programm wird beendet.")
