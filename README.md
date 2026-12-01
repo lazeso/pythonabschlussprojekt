@@ -4,7 +4,7 @@
 
 IT-Support und Systemadmin Diagnose-Tool
 
-## Beschreibung
+## Projektübersicht
 
 Dieses Konsolenprogramm unterstützt grundlegende IT-Support-Aufgaben. Das Programm zeigt ein Menü an und führt die gewählte Funktion aus.
 
