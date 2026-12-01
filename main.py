@@ -192,7 +192,7 @@ def benutzerliste_anzeigen():
                 if benutzer["status"] != "aktiv":
                     # Diese eingerückte Zeile gehört zum if-Block.
                     # print() gibt eine Warnmeldung mit dem Benutzernamen aus.
-                    print("Achtung: Dieser Benutzer ist nicht aktiv.")
+                    print("Warnung: Benutzer ist gesperrt oder inaktiv.")
 
                 # print() gibt eine Trennlinie aus.
                 print("-" * 40)
@@ -205,6 +205,72 @@ def benutzerliste_anzeigen():
     except OSError as fehler:
         # print() gibt eine verständliche Fehlermeldung aus.
         print("Fehler beim Lesen der Benutzerdatei:", fehler)
+
+# def ist das feste Python-Wort für das Erstellen einer Funktion.
+# Der Name inventarliste_anzeigen wird für diese neue Funktion festgelegt.
+# Die runden Klammern () enthalten keine zu übergebenden Angaben.
+# Der Doppelpunkt ":" beendet die Funktionsüberschrift.
+# Alle eingerückten Zeilen darunter gehören zur Funktion.
+def inventarliste_anzeigen():
+    # print() gibt eine Überschrift als Text aus.
+    print("Inventarliste")
+    # try beginnt einen geschützten Bereich für mögliche Dateifehler.
+    # Die folgenden eingerückten Zeilen werden normal ausgeführt.
+    try:
+        # open() ist eine eingebaute Python-Funktion zum Öffnen einer Datei.
+        # "data/inventar.csv" ist der relative Pfad ab dem Projektordner.
+        # Das Zeichen "r" bedeutet read, also Lesen.
+        # encoding="utf-8" erlaubt deutsche Umlaute.
+        # Das Wort with schließt die Datei nach dem Block automatisch.
+        # Das Wort as speichert die geöffnete Datei in der Variable datei.
+        with open("data/inventar.csv", "r", encoding="utf-8") as datei:
+            # csv.DictReader() erstellt einen Leser aus dem Modul csv.
+            # Der Punkt . verbindet das Modul csv mit der Funktion DictReader().
+            # Die erste CSV-Zeile enthält die Spaltennamen.
+            # Das Zeichen "=" speichert den Leser in der Variable leser.
+            leser = csv.DictReader(datei)
+            # for startet eine Schleife über alle gelesenen CSV-Zeilen.
+            # geraet enthält bei jedem Durchlauf ein Dictionary.
+            # Der Doppelpunkt ":" beendet die Schleifenüberschrift.
+            # Die eingerückten Zeilen werden für jedes Gerät ausgeführt.
+            for geraet in leser:
+                # print() gibt die Geräte-ID aus.
+                # Die eckigen Klammern [] greifen auf einen Dictionary-Wert zu.
+                print("Geräte-ID:", geraet["geraete_id"])
+                # print() gibt den Gerätenamen aus.
+                print("Gerät:", geraet["geraet"])
+                # print() gibt den Benutzer des Geräts aus.
+                print("Benutzer:", geraet["benutzer"])
+                # print() gibt die Abteilung aus.
+                print("Abteilung:", geraet["abteilung"])
+                # print() gibt den Standort aus.
+                print("Standort:", geraet["standort"])
+                # print() gibt den Geräte-Status aus.
+                print("Status:", geraet["status"])
+
+                # if startet eine Bedingung für besondere Geräte-Status.
+                # Das Zeichen != bedeutet "ist ungleich".
+                # Das Zeichen == würde "ist gleich" bedeuten.
+                # Der Wert status wird einmal in eine neue Variable gespeichert.
+                status = geraet["status"].strip().lower()
+                # Die Bedingung prüft drei mögliche Warnzustände.
+                # Das Wort or verbindet diese drei Vergleiche.
+                if status == "defekt" or status == "wartung" or status == "verloren":
+                    # Diese eingerückte Zeile gehört zum if-Block.
+                    # print() gibt eine Warnmeldung und die Geräte-ID aus.
+                    print("Achtung: Gerät benötigt eine Prüfung.")
+
+                # print() gibt eine Trennlinie aus.
+                print("-" * 40)
+    # except FileNotFoundError startet den Fehlerblock für eine fehlende Datei.
+    # Das Wort as speichert das Fehlerobjekt in der Variable fehler.
+    except FileNotFoundError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler: data/inventar.csv wurde nicht gefunden.", fehler)
+    # except OSError behandelt andere mögliche Fehler beim Dateizugriff.
+    except OSError as fehler:
+        # print() gibt eine verständliche Fehlermeldung aus.
+        print("Fehler beim Lesen der Inventardatei:", fehler)
 
 # Die Zeichen "==" bilden den Vergleich auf Gleichheit.
 # Ein einzelnes "=" würde einen neuen Wert in einer Variable speichern.
@@ -263,7 +329,9 @@ while True:
         benutzerliste_anzeigen()
     # Bei der Auswahl "4" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "4":
-        print("Die Inventarliste wird noch eingebaut.")
+        # inventarliste_anzeigen() ruft die vorher definierte Funktion auf.
+        # Die runden Klammern () schließen den Aufruf ab und übergeben keine Angaben.
+        inventarliste_anzeigen()
     # Bei der Auswahl "5" wird der eingerückte print()-Befehl ausgeführt.
     elif auswahl == "5":
         print("Die Logsuche wird noch eingebaut.")
